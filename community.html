@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NeuScrap Community</title>
+  <link rel="stylesheet" href="community.css" />
+</head>
+<body>
+  <header class="community-header">
+    <div class="community-brand"><span class="brand-green">Neu</span><span class="brand-dark">Scrap</span> <span class="community-bold">Community</span></div>
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="Search discussions..." oninput="searchDiscussions()" />
+      <span class="search-icon">&#128269;</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- New Discussion Card -->
+    <section class="discussion-card">
+      <div class="new-discussion-header">
+        <span class="discussion-icon">&#128172;</span>
+        <span class="discussion-title"><b>Start a New Discussion</b></span>
+      </div>
+      <div class="discussion-desc">
+        Share your repair experiences or ask for help from our community
+      </div>
+      <form class="discussion-form" onsubmit="event.preventDefault(); addDiscussion();">
+        <input id="discussion-title" type="text" placeholder="Title of your discussion" />
+        <textarea id="discussion-body" placeholder="Describe your issue or share your experience..."></textarea>
+        <div class="discussion-actions">
+          <select id="discussion-category">
+            <option>General</option>
+            <option>Repair Help</option>
+            <option>Reuse & Upcycling</option>
+            <option>Find a Component</option>
+          </select>
+          <button type="submit">Post Discussion</button>
+        </div>
+      </form>
+    </section>
+
+    <h2 class="recent-discussions">Recent Discussions</h2>
+    <div id="discussions-list"></div>
+
+    <!-- Modal for a single discussion view -->
+    <div id="modal-bg" onclick="closeModal()" style="display:none;"></div>
+    <div id="discussion-modal" class="discussion-modal" style="display:none;">
+      <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <h3 id="modal-title"></h3>
+        <div><i id="modal-category"></i></div>
+        <div id="modal-body"></div>
+        <h4 style="margin:1.2em 0 0.4em 0;">Replies</h4>
+        <div id="modal-replies"></div>
+        <form id="reply-form" onsubmit="event.preventDefault(); addReply();">
+          <textarea id="reply-text" placeholder="Write a reply..."></textarea>
+          <button type="submit">Reply</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="community.js"></script>
+</body>
+</html>

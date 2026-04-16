@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NeuScrap Marketplace</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="marketplace.css" />
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="neuscrap-logo"><span class="neu-green">Neu</span><span class="neu-black">Scrap Marketplace</span></div>
+    <input type="text" class="searchbar" placeholder="Search components..." id="searchBar" />
+  </header>
+
+  <!-- Tabs Navigation -->
+  <nav class="navtabs">
+    <button class="tab-btn active" data-tab="marketplace"><span class="tab-icon">&#128722;</span> Browse Marketplace</button>
+    <button class="tab-btn" data-tab="sell"><span class="tab-icon">&#8682;</span> Sell Components</button>
+    <button class="tab-btn" data-tab="profile"><span class="tab-icon">&#128100;</span> My Profile</button>
+  </nav>
+
+  <main>
+    <!-- Marketplace Section -->
+    <section id="marketplace" class="tab-content active">
+      <div class="mainbox marketplacebox">
+        <h1>Reusable Electronic Components Marketplace</h1>
+        <p class="subtitle">Buy and sell electronic components to extend device life and reduce e-waste</p>
+        <div class="stats-row">
+          <div class="stat"><span id="statListings">0</span><div>Active Listings</div></div>
+          <div class="stat"><span id="statSold">0</span><div>Components Sold</div></div>
+          <div class="stat"><span id="statMembers">0</span><div>Community Members</div></div>
+        </div>
+        <div class="launching" id="launchBox" style="display:none;">
+          <div class="boxicon"></div>
+          <h2>Marketplace Launching Soon</h2>
+          <p>We're building a platform where you can buy and sell reusable electronic components.<br />Be among the first to list your parts when we launch!</p>
+        </div>
+        <div class="listing-row" id="listingRow"></div>
+      </div>
+
+      <!-- Listing Modal -->
+      <div class="listing-modal-bg" id="listingModal" style="display:none;">
+        <div class="listing-modal">
+          <button class="backmarket" onclick="hideListing()">&larr; Back to Marketplace</button>
+          <div class="modal-grid">
+            <div class="modal-images">
+              <div class="modal-mainimg" id="mainModalImg"><div class="boxicon"></div></div>
+              <div class="modal-subimgs" id="modalGallery"></div>
+            </div>
+            <div class="modal-details">
+              <div class="modal-badge badge-green" id="badgeType"></div>
+              <div class="modal-title" id="modalTitle"></div>
+              <div class="modal-rating" id="modalRating"></div>
+              <div class="modal-desc" id="modalDesc"></div>
+              <div class="modal-meta" id="modalMeta"></div>
+              <div class="modal-price" id="modalPrice"></div>
+
+              <!-- Message Input -->
+              <div class="modal-ratingrow">
+                <div class="modal-contact-title" id="modalContactTitle"></div>
+                <textarea class="modal-contactmsg" placeholder="Send a message about this component..." id="modalMessageTextarea"></textarea>
+                <button class="send-btn" id="sendMessageBtn">Send</button>
+              </div>
+
+              <button class="btn-cart" id="addToCartBtn">Add to Cart</button>
+              <button class="btn-delete" id="deleteListingBtn">Delete Listing</button>
+            </div>
+          </div>
+          <hr />
+          <div class="modal-ratingrow">
+            <div class="modal-rate-title">Rate this Component</div>
+            <div class="modal-stars" id="modalStars">
+              <div id="modalStars" class="modal-stars">
+  <span class="star" onclick="rateStar(this, 1)">☆</span>
+  <span class="star" onclick="rateStar(this, 2)">☆</span>
+  <span class="star" onclick="rateStar(this, 3)">☆</span>
+  <span class="star" onclick="rateStar(this, 4)">☆</span>
+  <span class="star" onclick="rateStar(this, 5)">☆</span>
+</div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sell Components Section -->
+    <section id="sell" class="tab-content">
+      <div class="mainbox">
+        <div class="sell-heading"><span class="sell-icon">&#8682;</span>List Your Components</div>
+        <div class="sell-subtitle">Sell your reusable electronic parts and give them a second life</div>
+        <form class="sell-form" autocomplete="off" id="sellForm">
+          <label for="componentName">Component Name</label>
+          <input type="text" id="componentName" placeholder="e.g. iPhone 12 Battery, Laptop RAM 16GB" />
+          <label for="componentDesc">Description</label>
+          <textarea id="componentDesc" rows="4" placeholder="Describe the component, its condition, and compatibility"></textarea>
+          <div class="form-row">
+            <div>
+              <label for="price">Asking Price (₹)</label>
+              <input type="number" id="price" min="0" step="0.01" value="0.00" />
+            </div>
+            <div>
+              <label for="condition">Condition</label>
+              <select id="condition">
+                <option value="">Select condition</option>
+                <option>Like New</option>
+                <option>Refurbished</option>
+                <option>Used</option>
+              </select>
+            </div>
+          </div>
+          <label>Component Photos</label>
+          <div class="file-upload" id="fileUploadArea">
+            <div class="boxicon"></div>
+            <div class="upload-hint">Upload files or drag and drop</div>
+            <div class="upload-subhint">PNG, JPG up to 5MB</div>
+            <input type="file" multiple accept="image/*" id="componentPhotos"/>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="terms"/>
+            <label for="terms" class="terms-label">I agree to the marketplace terms and confirm this component is reusable</label>
+          </div>
+          <button class="btn-green" type="submit">List Component for Sale</button>
+        </form>
+        <div class="mainbox subbox">
+          <div class="tips-title">Selling Tips</div>
+          <ul class="tips-list">
+            <li>Take clear, well-lit photos from multiple angles</li>
+            <li>Accurately describe the condition and any flaws</li>
+            <li>Include compatibility information for devices</li>
+            <li>Set a fair price based on condition and market value</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile" class="tab-content">
+      <div class="mainbox" id="profileBox">
+        <div id="profileInfo"></div>
+
+        <div class="profilebox-card">
+          <div class="profilebox-header">
+            <div class="profilebox-title">Your Listings</div>
+            <div class="profilebox-caption">Manage your active component listings</div>
+          </div>
+          <div id="profileListingsCard"></div>
+        </div>
+
+        <div class="profilebox-card">
+          <div class="profilebox-header">
+            <div class="profilebox-title">Your Cart</div>
+            <div class="profilebox-caption">Review and manage items you're interested in purchasing</div>
+          </div>
+          <div id="profileCartCard"></div>
+        </div>
+
+        <div class="profilebox-card">
+          <div class="profilebox-header">
+            <div class="profilebox-title">Your Messages</div>
+            <div class="profilebox-caption">Conversations about your listings and purchases</div>
+          </div>
+          <div id="profileMessagesCard"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="marketplace.js"></script>
+</body>
+</html>

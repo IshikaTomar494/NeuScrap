@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Neuscrap - Electronics Repair & Reuse</title>
+  <link rel="stylesheet" href="index.css" />
+  <script src="https://js.puter.com/v2/"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="chat-header">
+    <div class="brand-title">
+      <span class="brand-green">Neu</span><span class="brand-dark">Scrap</span>
+    </div>
+    <div class="subtitle">E-waste reduction assistant</div>
+  </header>
+
+  <main class="chat-container">
+    <div class="chatbox" id="chatbox">
+      <div class="chat-message bot">
+        <div class="message-content">Hi! I'm NeuScrap, your e-waste reduction assistant. How can I help you repair or reuse your electronics today?</div>
+        <div class="message-meta" id="botTime">09:29 PM</div>
+      </div>
+      <!-- User and answer bubbles will be injected here -->
+    </div>
+    <form class="chat-input-row" id="chat-form">
+      <input id="question" class="chat-input" placeholder="Describe your device issue or ask about repair..." autocomplete="off" />
+      <button type="submit" class="send-btn">&#10148;</button>
+    </form>
+    <div class="bottom-hint">
+      NeuScrap helps diagnose, repair, and resell electronic components
+    </div>
+  </main>
+</body>
+</html>

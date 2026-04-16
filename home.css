@@ -1,0 +1,109 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* Richer green gradient background */
+  background: linear-gradient(180deg, #d9fce6 0%, #b7f5cf 60%, #88e49a 100%);
+  min-height: 100vh;
+  color: #18313d;
+}
+
+.center-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100vw;
+  padding-top: 3.5rem;
+}
+
+.brand {
+  font-size: 3.7rem;
+  font-weight: 800;
+  color: #0d9d50;
+  text-align: center;
+  margin-bottom: 2.2rem;
+  letter-spacing: 2.5px;
+}
+
+.tagline {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 900;
+  margin: 0 0 1.5rem 0;
+  color: #18313d;
+  line-height: 1.13;
+}
+
+.highlight {
+  color: #18b85b;
+  font-weight: 900;
+}
+
+.desc {
+  text-align: center;
+  font-size: 1.48rem;
+  color: #294b37;
+  margin-bottom: 2.8rem;
+  font-weight: 500;
+  max-width: 850px;
+}
+
+.cta-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 3.2rem;
+}
+
+.big-btn {
+  background: #11a348;
+  color: #fff;
+  border-radius: 2.2rem;
+  font-size: 1.41rem;
+  font-weight: 700;
+  border: none;
+  outline: none;
+  padding: 1.25rem 3.9rem;
+  min-width: 240px;
+  text-align: center;
+  box-shadow: 0 3px 18px #11a34822;
+  text-decoration: none;
+  transition: background 0.20s, color 0.16s, box-shadow 0.16s;
+  letter-spacing: 1.1px;
+}
+
+.big-btn:hover, .big-btn:focus {
+  background: #20c96a;
+  color: #fff;
+  box-shadow: 0 6px 32px #18b85b35;
+  outline: none;
+}
+
+.section-head {
+  text-align: center;
+  margin: 0 0 0.8rem 0;
+  font-size: 2.1rem;
+  color: #18313d;
+  font-weight: 900;
+}
+
+.sub-desc {
+  text-align: center;
+  font-size: 1.17rem;
+  color: #294b37;
+  margin-bottom: 0.8rem;
+  font-weight: 400;
+  max-width: 700px;
+}
+
+@media (max-width: 900px) {
+  .brand {font-size: 2.2rem;}
+  .tagline {font-size: 1.5rem;}
+  .desc, .sub-desc {font-size: 1.07rem;}
+  .section-head {font-size: 1.13rem;}
+  .big-btn {font-size: 1.01rem; min-width: 110px; padding: 0.7rem 1.1rem;}
+  .cta-row {gap: 0.7rem;}
+}
